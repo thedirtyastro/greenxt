@@ -1,0 +1,58 @@
+{
+  "assets": [
+    {
+      "id": "hero-poster",
+      "path": "/src/assets/images/hero_solar_poster_1797326592651.jpg",
+      "chapter": "01-hero",
+      "source": "ai-generated-representative",
+      "status": "representative",
+      "caption": "Representative image",
+      "alt": "Monocrystalline solar array overlooking Tamil Nadu countryside at dawn"
+    },
+    {
+      "id": "farm-paddy",
+      "path": "/src/assets/images/farm_paddy_solar_1797326593327.jpg",
+      "chapter": "03-farm",
+      "source": "ai-generated-representative",
+      "status": "representative",
+      "caption": "Representative image",
+      "alt": "Solar irrigation pump system beside green paddy fields in Tamil Nadu"
+    },
+    {
+      "id": "industry-rooftop",
+      "path": "/src/assets/images/industry_rooftop_solar_1797326594958.jpg",
+      "chapter": "04-industry",
+      "source": "ai-generated-representative",
+      "status": "representative",
+      "caption": "Representative image",
+      "alt": "Industrial warehouse rooftop solar array in morning light"
+    },
+    {
+      "id": "home-villa",
+      "path": "/src/assets/images/home_villa_solar_1797326597248.jpg",
+      "chapter": "05-home",
+      "source": "ai-generated-representative",
+      "status": "representative",
+      "caption": "Representative image",
+      "alt": "Contemporary South Indian independent home with rooftop solar array in golden hour sunlight"
+    },
+    {
+      "id": "closing-horizon",
+      "path": "/src/assets/images/closing_solar_horizon_1797326597336.jpg",
+      "chapter": "12-final-cta",
+      "source": "ai-generated-representative",
+      "status": "representative",
+      "caption": "Representative image",
+      "alt": "Solar array overlooking hills and green fields at dusk"
+    },
+    {
+      "id": "installation-team",
+      "path": "/src/assets/images/installation_team_work_1797326597632.jpg",
+      "chapter": "08-journey",
+      "source": "ai-generated-representative",
+      "status": "representative",
+      "caption": "Representative image",
+      "alt": "Solar engineers securing aluminum mounting rails and photovoltaic modules on a rooftop"
+    }
+  ]
+}

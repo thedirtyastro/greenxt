@@ -1,0 +1,126 @@
+[
+  {
+    "referenceCode": "GXT-B37PQ3",
+    "priority": "warm",
+    "createdAt": "2026-12-15T09:31:37.692Z",
+    "ipHash": "MTI3LjAuMC4x",
+    "payload": {
+      "segment": "home",
+      "qualifier": {
+        "monthlyBillRs": 4500,
+        "ownsHouse": true
+      },
+      "name": "Karthik Rajan",
+      "mobile": "9876543210",
+      "townOrPincode": "",
+      "preferredCallTime": "",
+      "configurationPreference": "",
+      "calculatorSummary": {
+        "tab": "home",
+        "result": {
+          "inputUnitsPerMonth": 602,
+          "estimatedBillBefore": 4500,
+          "recommendedKwMin": 4,
+          "recommendedKwMax": 5,
+          "recommendedKwPoint": 4.5,
+          "bandLabel": "4 to 5 kW (Above 300 units/mo band)",
+          "estimatedMonthlyGenerationRange": [
+            442,
+            624
+          ],
+          "estimatedMonthlySavingRange": [
+            3825,
+            4140
+          ],
+          "subsidyAmount": 78000,
+          "subsidyVerified": true,
+          "costBeforeSubsidyRange": [
+            200000,
+            290000
+          ],
+          "costAfterSubsidyRange": [
+            122000,
+            212000
+          ],
+          "paybackYearsRange": [
+            2.5,
+            4.6
+          ],
+          "tariffVerified": false,
+          "assumptions": [
+            "120 units/kW/month assumed until site shading and orientation are measured.",
+            "Tamil Nadu tariff slabs and 100 free domestic units are modeled for estimate purposes only; exact savings are confirmed at your site visit.",
+            "Indicative turnkey ranges before subsidy; final price depends on roof height, structure type, and module/inverter selection.",
+            "Monthly savings are estimates; fixed meter charges still apply (solar does not guarantee a zero bill)."
+          ]
+        }
+      },
+      "sourceUrl": "http://localhost:3000/",
+      "referrer": "",
+      "utm": {},
+      "language": "en"
+    }
+  },
+  {
+    "referenceCode": "GXT-QS6C6M",
+    "priority": "warm",
+    "createdAt": "2026-12-15T09:31:59.599Z",
+    "ipHash": "MTI3LjAuMC4x",
+    "payload": {
+      "segment": "home",
+      "qualifier": {
+        "monthlyBillRs": 4500,
+        "ownsHouse": true
+      },
+      "name": "Karthik Rajan",
+      "mobile": "9876543210",
+      "townOrPincode": "",
+      "preferredCallTime": "",
+      "configurationPreference": "",
+      "calculatorSummary": {
+        "tab": "home",
+        "result": {
+          "inputUnitsPerMonth": 602,
+          "estimatedBillBefore": 4500,
+          "recommendedKwMin": 4,
+          "recommendedKwMax": 5,
+          "recommendedKwPoint": 4.5,
+          "bandLabel": "4 to 5 kW (Above 300 units/mo band)",
+          "estimatedMonthlyGenerationRange": [
+            442,
+            624
+          ],
+          "estimatedMonthlySavingRange": [
+            3825,
+            4140
+          ],
+          "subsidyAmount": 78000,
+          "subsidyVerified": true,
+          "costBeforeSubsidyRange": [
+            200000,
+            290000
+          ],
+          "costAfterSubsidyRange": [
+            122000,
+            212000
+          ],
+          "paybackYearsRange": [
+            2.5,
+            4.6
+          ],
+          "tariffVerified": false,
+          "assumptions": [
+            "120 units/kW/month assumed until site shading and orientation are measured.",
+            "Tamil Nadu tariff slabs and 100 free domestic units are modeled for estimate purposes only; exact savings are confirmed at your site visit.",
+            "Indicative turnkey ranges before subsidy; final price depends on roof height, structure type, and module/inverter selection.",
+            "Monthly savings are estimates; fixed meter charges still apply (solar does not guarantee a zero bill)."
+          ]
+        }
+      },
+      "sourceUrl": "http://localhost:3000/",
+      "referrer": "",
+      "utm": {},
+      "language": "en"
+    }
+  }
+]

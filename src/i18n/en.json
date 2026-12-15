@@ -1,0 +1,54 @@
+{
+  "nav": {
+    "solutions": "Solutions",
+    "calculator": "Calculator",
+    "howItWorks": "Process",
+    "faq": "FAQ",
+    "freeConsultation": "Free quote"
+  },
+  "hero": {
+    "kicker": "Tamil Nadu Solar Engineering",
+    "h1": "Solar power engineered to pay you back.",
+    "subhead": "Turnkey rooftop solar and agricultural pumps designed, approved, and commissioned by one local team.",
+    "segmentPrompt": "Choose your focus",
+    "segments": {
+      "home": "Home",
+      "farm": "Farm",
+      "industry": "Business"
+    },
+    "primaryCta": "Get free consultation",
+    "secondaryCta": "Calculate savings"
+  },
+  "sticky": {
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "quote": "Free quote"
+  },
+  "chapters": {
+    "ecosystemTitle": "Engineered as one matched plant.",
+    "farmTitle": "Irrigate your fields with daylight.",
+    "industryTitle": "Cut daytime plant power bills.",
+    "homeTitle": "Lower home bills. Keep backup on.",
+    "calcTitle": "Estimate sizing & savings.",
+    "configTitle": "Pick the right architecture.",
+    "journeyTitle": "First call to clean power.",
+    "proofTitle": "Built for Tamil Nadu heat & monsoons.",
+    "subsidyTitle": "Subsidies & transparent cost.",
+    "faqTitle": "Clear answers, zero guesswork.",
+    "finalHeadline": "Powering today. Sustaining tomorrow."
+  },
+  "form": {
+    "step1Title": "What do you need solar for?",
+    "step2Title": "Site details",
+    "step3Title": "Where should we send your estimate?",
+    "nameLabel": "Your name",
+    "mobileLabel": "Mobile number (10 digits)",
+    "townLabel": "Town or pincode (optional)",
+    "callTimeLabel": "Preferred call time (optional)",
+    "consent": "We use your details only to contact you about solar.",
+    "privacyLink": "Privacy policy",
+    "submit": "Request free consultation",
+    "back": "Back",
+    "next": "Continue"
+  }
+}

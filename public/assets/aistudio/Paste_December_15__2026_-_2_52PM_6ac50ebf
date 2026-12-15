@@ -1,0 +1,491 @@
+GreenXT website prompt v2: conversion-first cinematic scroll
+Dec 15, 2026 @Sarukhan
+Your v1 prompt builds a strong cinematic story but gives visitors no clear way to enquire. v2 keeps every chapter and scroll beat and adds a lead path: persistent calls to action, a savings calculator, a short enquiry form, trust proof and a mobile fallback. Export this doc to Markdown and paste the section called The v2 prompt into your AI builder.
+Audit of v1
+v1 is strong on story and thin on conversion: it scripts eight cinematic scenes and never defines how a visitor becomes an enquiry.
+Gap in v1
+Why it costs leads
+Fix in v2
+CTAs appear only at chapter ends
+A visitor who stops scrolling never sees one
+Header button, mobile sticky bar and WhatsApp button on every screen
+Hero buttons appear at 4.0 s
+Mobile visitors leave before the sequence ends
+Headline, segment chips and CTA visible within 1.2 s; the cinematic entrance layers on top
+Farm, factory and home visitors share one path
+The chapter that matters to them can be screens away
+Segment chips in hero and nav, deep links, lean landing pages per segment
+Eight scrubbed or pinned chapters, no length limit or skip
+Page length is open-ended and keyboard users can get stuck
+Scroll budget of about 2,000 vh, chapter rail, skip-to-enquiry link
+No trust proof
+A large purchase needs installs, warranties, real photos and reviews
+Trust bar and proof chapter filled only with GreenXT's real data
+No cost, savings or payback figures
+Solar buyers compare payback before they call
+Savings calculator that shows a result before asking for contact details
+Subsidy is not mentioned
+Central schemes are a main purchase trigger for homes and farms
+Subsidy chapter with config-driven figures and eligibility notes
+On-grid, off-grid and hybrid appear twice (chapters 05 and 06)
+Repeats content and adds scroll
+One configuration chapter with a three-question picker
+Heavy 3D and video on mid-range phones
+Slow loads raise bounce rate and hurt search ranking
+Poster-first hero, lazy-loaded 3D, static renders on mobile, hard budgets
+No form, FAQ, service area, analytics or consent notice
+Nothing captures, answers or measures an enquiry
+All five specified in v2
+Poetic headlines only
+Visitors cannot tell within five seconds what is offered
+Benefit-led H1; "Powering today. Sustaining tomorrow." moves to the closing chapter
+One Tamil Nadu detail changes the home pitch. A study reported in October 2025 found low PM Surya Ghar uptake in the state, partly because of free and subsidised household power: 99,244 applications by July 2025, with under 40 percent installed (Deccan Herald). So lead with subsidy, backup power and long-term savings, and never promise a zero bill.
+Conversion strategy
+The single goal is a qualified consultation request: segment, one qualifier (bill, pump size or roof area), name and mobile number, sent by form, WhatsApp or call. Every other element is a step toward it.
+CTA ladder
+Level
+Element
+Where
+Action
+Always on
+Header button: Free consultation
+Every page, desktop and mobile
+Opens the enquiry drawer
+Always on
+Sticky bottom bar: Call, WhatsApp, Free quote
+Mobile, after the hero
+tel link, wa.me link, drawer
+Always on
+Floating WhatsApp button
+Desktop, bottom right
+wa.me with a message prefilled for the chosen segment
+Low friction
+Calculate my savings
+Hero, nav, chapter 05
+Opens the calculator
+Chapter end
+Segment CTA with a two-field mini-form
+Chapters 03, 04, 05
+Posts to the same lead endpoint
+Decision
+Three-step enquiry form
+Chapter 11 and the drawer
+Posts to the lead endpoint, then the thank-you state
+Routes
+• / is the full cinematic story.
+• /solar-for-homes, /solar-for-farms and /solar-for-industry are lean landing pages for ads and search. They reuse the same components, keep pinned scenes off by default and put the form above the fold.
+• /thank-you confirms the enquiry and fires the conversion event.
+Scroll budget
+Chapter
+Desktop scroll (vh)
+Pinned
+01 Hero
+120
+No
+02 Solar ecosystem
+340
+Yes
+03 Farm
+170
+Yes
+04 Industry
+170
+Yes
+05 Home
+170
+Yes
+06 Savings calculator
+100
+No
+07 System configurations
+180
+Yes
+08 Installation journey
+330
+Yes
+09 Proof
+100
+No
+10 Subsidy and finance
+80
+No
+11 FAQ
+90
+No
+12 Final CTA and form
+150
+Yes
+The total is about 2,000 vh on desktop. On mobile every pin is off and the content stacks in natural scroll.
+What to measure
+Primary metric: enquiries per 100 sessions, split by segment and traffic source. Secondary: calculator completions, WhatsApp and call taps, form step drop-off and scroll depth by chapter. Set numeric targets after two weeks of baseline data.
+The v2 prompt
+Everything from here to the launch checklist is written to the builder. Copy it as one piece.
+1. Role and goal
+You are a senior creative developer and conversion designer. Build the GreenXT Solution website as one continuous cinematic scroll story that also converts visitors into consultation requests.
+The primary goal is a qualified enquiry: segment, one qualifier, name and mobile number, sent by form, WhatsApp or call. Cinematic effects earn attention and trust. They must never block, delay or hide a conversion path.
+When goals conflict, decide in this order:
+1.  Content is readable and a CTA is reachable.
+2.  Performance.
+3.  Accessibility.
+4.  Cinematic effect.
+The story arc stays: SUNLIGHT, SOLAR TECHNOLOGY, AGRICULTURE, INDUSTRY, HOMES, SUSTAINABLE FUTURE. A decision layer (calculator, picker, proof, FAQ, form) is woven into it.
+2. Business context and audience
+• Company: GreenXT Solution, a solar installer for farms, factories and homes in Tamil Nadu. Confirm the service districts in the config file.
+• Segments: Home (owners of independent houses and villas), Farm (farmers with irrigation pumps), Industry (factories, warehouses, commercial roofs).
+• Assumed visitor: mostly on mid-range Android over 4G, speaking Tamil or English, arriving from search, ads or a WhatsApp share. Replace with analytics data once live.
+• Language: English first. Build the i18n structure (en.json, ta.json) and a language toggle now; the client supplies the Tamil copy.
+• All business facts live in one file, src/config/site.ts: phone, WhatsApp number, email, address, service districts, installed capacity, project count, years in business, warranty terms, certifications, brand partners, price-per-kW ranges and the response-time promise.
+3. Content integrity rules (non-negotiable)
+• Never invent numbers, testimonials, certifications, partner logos, awards, project names or addresses. If a value is missing, show a TODO marker in development and hide the element in production.
+• Scheme and tariff figures come only from src/config/schemes.ts. Each entry has source, asOf and verified. If verified is false, show "check current rules" beside the figure and keep it out of headlines.
+• Write "up to" for subsidy amounts and state the eligibility conditions next to any subsidy claim.
+• No "zero bill", "free electricity" or guaranteed-savings claims. Savings are estimates with a visible assumptions line.
+• Use real GreenXT installation photos first. Stock or rendered images carry the caption "Representative image", and images.manifest.json records each image's source and status.
+4. Design system
+Emerald is the energy colour. Sun-gold is reserved for calls to action, so the action button is the warmest object on every screen.
+Token
+Hex
+Use
+--bg-0
+#040B08
+Cinematic base
+--bg-1
+#0A1A12
+Raised dark surfaces
+--emerald-500
+#10B981
+Energy lines, highlights
+--emerald-300
+#6EE7B7
+Glow, active steps, secondary outlines
+--sun-500
+#FFB020
+Primary CTA fill
+--sun-300
+#FFD479
+Sun glow, focus ring
+--ink-900
+#1A1200
+Text on sun-gold buttons
+--paper-50
+#F6FAF7
+Light decision sections
+--text-100
+#F3FBF6
+Text on dark
+--text-400
+#9DB8A8
+Muted text on dark
+Verify every text and background pair against WCAG AA (4.5:1 for body text) before shipping.
+• Time of day as colour grade. One sun moves across the page. A CSS variable, --grade-tint, is animated by ScrollTrigger: pre-dawn (hero), clear midday (ecosystem), fresh morning green (farm), steel blue-grey (industry), golden hour (home), dusk to night (final).
+• Type. Display: Sora 600 to 700. Body: Manrope 400 to 600. Technical labels: JetBrains Mono 500, uppercase, 12 px. Tamil: Noto Sans Tamil. Load with next/font, display: swap, Latin and Tamil subsets. H1 uses clamp(2.5rem, 6vw + 1rem, 5.5rem); body text never goes below 16 px.
+• Layout. 12-column grid, 1280 px max width, 4 px spacing scale, 16 px card radius, pill buttons.
+• Buttons. At least 52 px tall and never below a 48 px touch target. Primary is sun-500 with ink-900 text. Secondary is an emerald-300 outline on dark. Focus ring is 3 px sun-300 with a 2 px offset.
+• Surface rhythm. Cinematic chapters are dark. Decision sections (calculator, configuration picker, FAQ, form) sit on paper-50. Cinematic builds desire; light surfaces make forms and numbers easy to read.
+• Glass panels use backdrop-filter on desktop only, at most two per viewport, with a solid fallback.
+5. Global animation engine
+The v1 rules stay: animation is driven by scroll position, scrubbed for story chapters, with no random delays and no bounce. These details are added.
+• Stack. GSAP 3.13 or newer (SplitText is in the free package from that version), ScrollTrigger, @gsap/react useGSAP, Lenis, three, @react-three/fiber, @react-three/drei, Framer Motion for interface micro-interactions only (drawer, toasts, accordions).
+• One clock. One Lenis instance in a root provider, connected with lenis.on('scroll', ScrollTrigger.update), gsap.ticker.add((t) => lenis.raf(t * 1000)) and gsap.ticker.lagSmoothing(0). No other smooth-scroll library and no window.onscroll handlers. Leave touch scrolling native on phones.
+• Motion tokens in motion.ts: durations fast 0.25 s, base 0.6 s, slow 1.0 s; ease power3.out for reveals and power2.inOut for camera moves; scrub: 0.8 for story chapters and scrub: true for one-to-one diagrams; stagger 0.06 s per word or line. No elastic, back or bounce eases.
+• Progressive enhancement. HTML is server-rendered and fully visible. Hidden start states are applied in JavaScript inside gsap.matchMedia() after hydration, never in CSS, so content shows if scripts fail.
+• Reduced motion. In the (prefers-reduced-motion: reduce) branch: no Lenis, no pins, no scrub, instant reveals, a static poster instead of 3D, no autoplaying video.
+• Cleanup. Every animation lives in useGSAP scoped to its section ref and is reverted on unmount. No global timelines.
+• Pinning. pin: true, pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true. Never nest pins and never pin inside a transformed parent. Call ScrollTrigger.refresh() after document.fonts.ready, after the 3D scene reports ready and on orientationchange. Set ScrollTrigger.config({ ignoreMobileResize: true }).
+• Handoff between chapters. The last 12 percent of a chapter overlaps the first 12 percent of the next (crossfade, mask wipe or camera push-through) so no stretch of scroll is empty. A chapterProgress store holds the active chapter and its progress; animations write to refs and this store, never to React state per frame.
+• Mask reveals and parallax. Animate clip-path: inset(). Images scale from 1.12 to 1 with parallax of at most 6 percent and at most three parallax layers per chapter.
+• Text. SplitText by words for the H1 and by masked lines for paragraphs. Reveals run once; scrubbed reveals reverse naturally when the visitor scrolls up.
+• Scene continuity. One persistent fixed <Canvas> (frameloop="demand", DPR [1, 1.5]) hosts the solar model from the hero through the ecosystem chapter, so the model in the hero is the same one that explodes into parts. The canvas fades out through the handoff into the photo chapters.
+• Energy flow. SVG paths with animated stroke-dashoffset, emerald-300, glow through drop-shadow. At most 150 background particles on desktop and none on mobile.
+6. Page structure and global layer
+Chapter order on /: 01 Hero and trust bar, 02 Solar ecosystem, 03 Farm, 04 Industry, 05 Home, 06 Savings calculator, 07 System configurations, 08 Installation journey, 09 Proof, 10 Subsidy and finance, 11 FAQ, 12 Final CTA and form, then the footer. Build each chapter as its own component in src/chapters/, with its own useGSAP scope.
+These elements exist on every screen:
+• Header. Logo, nav (Solutions, Calculator, How it works, FAQ), language toggle, phone number on desktop and the button "Free consultation". It stays visible at all times: transparent over cinematic chapters, solid over light ones.
+• Chapter rail. Desktop only, vertical dots with chapter names on hover. A click calls Lenis scrollTo (1.2 s, power2.inOut).
+• Mobile sticky bar. Call, WhatsApp, Free quote. Appears once the hero leaves the viewport; hides while the keyboard or drawer is open; respects the safe-area inset.
+• WhatsApp button. Floating on desktop. The prefilled message depends on the chosen segment.
+• Enquiry drawer. The same form as chapter 12. Focus is trapped, Esc closes it and focus returns to the trigger.
+• Skip links. "Skip to main content" and "Skip to enquiry form".
+• Segment state. A useSegment() store (home, farm, industry or none) kept in sessionStorage. It prefills the form, the calculator and the WhatsApp message.
+Each chapter below lists a purpose, the scroll map, content, the CTA and the mobile fallback.
+Chapter 01: Hero and trust bar
+Purpose. State the offer in five seconds and start the enquiry.
+Content.
+• H1: "Solar that pays you back. For farms, factories and homes across Tamil Nadu." Keep two alternates in config for A/B tests.
+• Subhead: "Design, installation and subsidy support from one local team. Get a free site assessment and a clear payback estimate." Keep the subsidy phrase only if GreenXT offers that service.
+• Segment chips: "I need solar for: Home, Farm, Business". A tap stores the segment and scrolls to that chapter.
+• Primary CTA "Get free consultation" and secondary CTA "Calculate my savings".
+• Trust bar under the fold: installed capacity, project count, years in business, warranty length. Each value comes from config; hide any that is missing.
+Entrance timeline. Keep the v1 beats, reordered so everything a visitor needs shows by 1.2 s. Content is already in the DOM and readable from the first paint.
+• 0.0 s: background lifts from black to pre-dawn.
+• 0.0 to 0.6 s: logo and nav fade in; H1 reveals word by word.
+• 0.3 to 1.2 s: segment chips and both CTAs rise 16 px and fade in.
+• 0.6 to 2.5 s: the 3D solar model moves into view and the camera dollies towards it.
+• 1.5 to 3.0 s: emerald light travels across the solar cells.
+• 3.0 s: supporting text and the trust bar fade in.
+• 4.0 to 5.0 s: particles and lighting settle into a continuous idle.
+Scroll map. The headline drifts up about 8 vh. The model scales from 1 to 1.25 and rotates about 25 degrees. Background parallax depth increases. The CTAs do not fade out as in v1: as they leave the viewport, the header button and mobile sticky bar take over. The next chapter enters through a rising sun glow. The entrance never replays.
+Performance. The hero poster (AVIF or WebP, 120 KB at most) is the LCP element. The canvas mounts after first paint, using requestIdleCallback.
+Mobile. Static hero render instead of 3D, with an optional muted 6 s loop of 1.2 MB or less. CTAs stack at 52 px or taller; the chips scroll horizontally.
+Chapter 02: Solar ecosystem
+Purpose. Show what is inside a system and why each part matters to the customer.
+Scroll map (pinned, about 340 vh, every transformation scrubbed and reversible). Keep the v1 stages and add a plain-language benefit beside each technical label.
+• 0 to 15 percent: structure enters, camera moves in, title "What goes into a GreenXT solar system".
+• 15 to 30 percent: PV modules separate and rise. Label: "Solar modules turn sunlight into DC power."
+• 30 to 45 percent: mounting rails and structure separate, connecting lines draw in. Label: "Mounting structure holds the modules at the right tilt and angle."
+• 45 to 60 percent: DC cables and protection components appear. Label: "DC cables and protection: safe, low-loss wiring."
+• 60 to 75 percent: inverter moves into position, energy path animates. Label: "The inverter converts DC to power your site can use."
+• 75 to 90 percent: battery and grid connection appear, energy flow shows. Label: "Battery and grid connection: backup power and export of surplus."
+• 90 to 100 percent: all parts assemble, camera zooms out. A closing line and the button "Get a system designed for your site" appear.
+Extras. A seven-step progress indicator on the right; each step is clickable and keyboard-focusable and jumps to that stage. Technical labels use JetBrains Mono with leader lines. Do not name equipment brands unless config supplies them.
+Mobile. Seven swipeable stage cards over a static render. No pin, no canvas.
+Chapter 03: Farm
+Purpose. Show solar pumping and capture pump-size enquiries.
+Scroll map (pinned, about 170 vh). Keep the v1 beats. The 3D canvas fades out during the first 20 percent.
+• 0 to 20 percent: the dark background mask-wipes into a cinematic aerial of green paddy fields. Headline: "Water your fields with sunlight."
+• 20 to 40 percent: the camera drifts above the fields and solar panels appear in the landscape.
+• 40 to 60 percent: solar pumping infrastructure and water delivery. An energy-flow line runs from panels to pump to water.
+• 60 to 80 percent: three fact chips: the pump range GreenXT supplies ("[X] to [Y] HP systems", from config), borewell and open-well options (only if true), and subsidy guidance (only if offered; links to chapter 10). One short technical note.
+• 80 to 100 percent: the mini-form and the button "Check my solar pump options". Hand off into chapter 04.
+Mini-form. Pump size in HP (dropdown with "Not sure"), water source (borewell, open well, other) and mobile number. Submits as segment farm.
+Subsidy. Do not state subsidy shares here. Link to chapter 10, which reads from schemes.ts.
+Imagery. Real GreenXT farm installations; otherwise Tamil Nadu paddy-field aerials captioned "Representative image".
+Mobile. Image stack with the same copy, pins off.
+Chapter 04: Industry
+Purpose. Win plant and warehouse owners with a feasibility study.
+Scroll map (pinned, about 170 vh).
+• 0 to 20 percent: farmland crossfades into an industrial aerial and a factory silhouette emerges. Headline: "Cut daytime power costs for your plant or warehouse."
+• 20 to 40 percent: the camera moves towards the rooftop and panels appear progressively across it.
+• 40 to 60 percent: the array is fully visible and energy-flow lines draw in, scrubbed.
+• 60 to 80 percent: inverters and electrical infrastructure. A scale strip reads "Largest rooftop delivered: [X] kW" from config; hide it if missing.
+• 80 to 100 percent: the button "Get a rooftop feasibility study" and the mini-form. Hand off into chapter 05.
+Mini-form. Monthly electricity bill (under 1 lakh, 1 to 5 lakh, above 5 lakh, not sure), roof area in sq ft or "not sure", company name and mobile. Submits as segment industry.
+Rules. PM Surya Ghar is a household scheme, so do not show it in this chapter. Do not state net-metering or open-access terms for industry; they are state rules that change. If GreenXT wants to mention them, they go in schemes.ts with a source and date.
+Mobile. Image stack, pins off.
+Chapter 05: Home
+Purpose. Show the benefit and the subsidy to homeowners and drive a quote or a calculator run.
+Scroll map (pinned, about 170 vh).
+• 0 to 20 percent: the industrial scene fades and a modern house appears in golden-hour light. Headline: "Lower your electricity bill. Keep the lights on."
+• 20 to 40 percent: the camera moves towards the rooftop and panels appear gradually.
+• 40 to 60 percent: an energy-flow animation connects roof, inverter and house.
+• 60 to 80 percent: v1 showed the three configurations here; v2 moves them to chapter 07. Show a subsidy and savings strip instead: "Up to ₹78,000 central subsidy for eligible homes" (from schemes.ts) with a "Check eligibility" link to chapter 10, and one honest line: "Savings depend on your usage and tariff, so use the calculator."
+• 80 to 100 percent: the button "Get my home solar quote", a secondary link "Calculate my savings" and the mini-form. A warm light wipe turns the dark scene into the paper-50 surface of chapter 06.
+Mini-form. Monthly bill range, "Do you own the house?" (yes or no, with a note that the subsidy applies to eligible homeowners) and mobile. Submits as segment home.
+Messaging. Tamil Nadu households already get subsidised and free units, so lead with the subsidy, backup power (hybrid systems) and estimated long-term savings. Never say "zero bill".
+Imagery. Real GreenXT home installations; otherwise villas and independent houses with rooftop solar in warm golden-hour light, captioned "Representative image".
+Mobile. Image stack, pins off.
+Chapter 06: Savings calculator
+Purpose. Turn interest into a number, and the number into a contact. Show the result before asking for any details. Paper-50 surface, not pinned.
+Structure. Tabs for Home, Farm and Industry, preselected from the segment store. Put the maths in src/lib/calc.ts as pure functions with unit tests. All assumptions come from config and are shown under the result.
+Home calculator.
+• Inputs: monthly bill in rupees, with an "or enter units per month" fallback, and "Do you own the house?".
+• Suggested capacity follows the PM Surya Ghar bands: up to 150 units a month, 1 to 2 kW; 150 to 300 units, 2 to 3 kW; above 300 units, above 3 kW.
+• Monthly generation per kW is a config value (unitsPerKwPerMonth, default 120, flagged as an assumption until GreenXT confirms its own yield data).
+• Subsidy is computed from schemes.ts: ₹30,000 per kW for the first 2 kW and ₹18,000 for the third kW, capped at ₹78,000. If verified is false, show "check current rules".
+• System cost comes from GreenXT's price-per-kW ranges in config. Never hardcode a price.
+• Bill before and after solar is computed from slab rates in tariff.ts, including the household free units. If the tariff is unverified, show savings as a range with "confirmed at the site visit".
+• Outputs: recommended kW, estimated monthly generation, estimated monthly saving (range), cost before and after subsidy (range) and payback in years (range). Show no lifetime-savings figure unless its assumptions are printed beside it.
+Farm calculator. Inputs: pump HP and daily running hours. Output: a suggested array size from GreenXT's own pumpSizing.ts table, plus a pointer to subsidy guidance. Do not show payback; farm power is not billed the way household power is, so a bill-savings story would be wrong.
+Industry calculator. Inputs: monthly bill range and roof area in sq ft. Output: an indicative capacity range limited by roof area (sqftPerKw from config) and a prompt to request a feasibility study. No payback figure unless GreenXT supplies a verified tariff.
+Capture. Under the result: "Send this estimate to my WhatsApp" (name and mobile) posts a lead with the inputs and outputs attached. A second link offers "Talk to an engineer". Persist inputs in sessionStorage so the final form is prefilled.
+Interface. Large JetBrains Mono numerals, a sun-300 border on the result card and a single count-up (0.8 s, once). Fields have visible labels and inputmode="numeric"; the result sits in an aria-live="polite" region.
+Chapter 07: System configurations
+Purpose. Explain on-grid, off-grid and hybrid, then help the visitor choose.
+Scroll map (pinned, about 180 vh). Three horizontally arranged SVG diagrams with simple technical labels and emerald-300 energy-flow paths.
+• 0 to 33 percent: on-grid appears (panels, inverter, home, grid) with flow paths drawn in.
+• 33 to 66 percent: off-grid appears with battery storage (panels, charge controller or inverter, battery, home).
+• 66 to 100 percent: the two diagrams slide together and merge into hybrid, with the shared inverter and battery highlighted.
+Cards under each diagram. Best for, works during a power cut (on-grid: no, because standard grid-tied inverters shut down in an outage; off-grid and hybrid: yes), battery needed, and a subsidy note. The subsidy note reads: "The PM Surya Ghar subsidy applies to grid-connected rooftop systems; ask us how a battery affects eligibility." Confirm this wording with GreenXT before launch.
+Picker. Three questions on a paper-50 panel after the diagrams: is there a reliable grid connection, do you need power during outages, and is your main goal lower bills, backup or both. The result names a configuration and offers "Get a quote for [configuration]", prefilled in the form. Rules: no reliable grid goes to off-grid; outage protection goes to hybrid; lower bills with no outage need goes to on-grid.
+Mobile. Three tabs, one diagram each, then the picker. No pin.
+Chapter 08: Installation journey
+Purpose. Reduce fear of the unknown by showing exactly what happens after the enquiry.
+Content. The 11 real GreenXT steps live in src/config/installSteps.ts: number, title, description of 30 words or fewer, image, typical duration and an optional "Subsidy and approvals" tag. The builder must not invent steps. [Paste the 11 steps here before sending this prompt.]
+Scroll map (pinned, about 330 vh, 30 vh per step). Reversible.
+• The vertical progress line on the left fills as the visitor scrolls (scrubbed).
+• The current step number highlights; earlier steps dim to 40 percent and move up 24 px; the next step peeks in.
+• On the right, the image crossfades (0.5 s) and the heading and description animate in.
+• Step numbers are clickable and keyboard-focusable and jump to that step; the active one carries aria-current="step".
+• A persistent button "Start with step 1" sits beside the timeline, labelled with the real first step.
+• After step 11, a summary line: "From first call to switch-on: [typical duration from config]."
+Mobile. Stacked vertical timeline cards with a scrubbed progress line. No pin.
+Chapter 09: Proof
+Purpose. Remove risk. Not pinned.
+Every proof item carries a verified: true flag set by GreenXT, and nothing renders without it.
+• Projects. A gallery of 6 to 9 real installations, filterable by segment. Each shows district, capacity in kW, installation year and a photo. No representative images here. Hide the gallery if fewer than three real projects exist.
+• Testimonials. Real names, used with permission, tagged by segment. Video is optional.
+• Credentials. Certifications, approvals and brand-partner logos, only with documents on file.
+• Warranty and after-sales. Module, inverter and workmanship warranty terms, service response time and monitoring, all from config.
+• Bill example. A before-and-after electricity bill, only with the customer's written permission.
+• CTA row. "See a project like yours" (filters the gallery to the visitor's segment) and "Get a quote".
+Chapter 10: Subsidy and finance
+Purpose. Answer "what will I actually pay?" Paper-50 surface, not pinned. Every figure is read from schemes.ts and shows its source and asOf date.
+• Home (PM Surya Ghar). Central subsidy of ₹30,000 for 1 kW, ₹60,000 for 2 kW and ₹78,000 for 3 kW and above. Collateral-free loans at around 7 percent interest for systems up to 3 kW. Eligibility: Indian citizen, owns a house with a suitable roof, has a valid electricity connection and has not taken another solar subsidy. Show a five-step visual: apply on the portal, DISCOM approval, installation with a registered vendor, net meter and inspection, subsidy credited. Mark GreenXT's role on a step ("we handle this") only where that is true.
+• Farm (PM-KUSUM, standalone pumps). Mark this verified: false. The only Tamil Nadu split found is from a July 2020 release (central 30 percent, state 40 percent, farmer 30 percent), and the scheme's current validity is unconfirmed. Until GreenXT confirms current terms with the state Agricultural Engineering Department or TEDA, show only "Subsidy guidance available. Ask us."
+• Industry. The household subsidy does not apply. Show financing options only if GreenXT offers them, from config.
+• Disclaimer line. "Scheme terms are set by the government and can change. We confirm current terms with you before you apply."
+Chapter 11: FAQ
+Purpose. Handle objections in the visitor's own words. Paper-50 surface, accordion (Framer Motion height animation), several items can be open. Each answer is 60 words or fewer, drafted from config and sources, and marked for client approval.
+Questions, in order:
+1.  How much does a solar system cost? Price ranges by size, before and after subsidy, from config.
+2.  How much can I save? Depends on usage and tariff; link to the calculator.
+3.  Do I get a subsidy, and how? The PM Surya Ghar summary; link to chapter 10.
+4.  How long does installation take? From config.
+5.  What happens on cloudy days and at night? Generation drops; on-grid draws from the grid; hybrid and off-grid use the battery.
+6.  What happens during a power cut? Answer by configuration; link to chapter 07.
+7.  What maintenance does it need? From config.
+8.  What warranty do I get? From config.
+9.  Is my roof suitable? What the site assessment checks: area, orientation, shade and roof type.
+10.  Can solar run my farm pump? Pump sizing, with the HP range from config.
+11.  How is the system monitored? From config.
+12.  How do I pay, and is financing available? From config, plus the PM Surya Ghar loan note for eligible homes.
+Below the list: "Still have a question?" with WhatsApp and call buttons.
+Chapter 12: Final cinematic CTA and form
+Purpose. Close the story and collect the enquiry. Pinned, about 150 vh. Keep the v1 beats.
+• 0 to 20 percent: solar installation imagery fills the screen.
+• 20 to 40 percent: the camera rises to reveal the wider landscape.
+• 40 to 60 percent: the GreenXT branding appears.
+• 60 to 80 percent: the headline reveals: POWERING TODAY. SUSTAINING TOMORROW.
+• 80 to 100 percent: the enquiry form slides up (glass panel on desktop, solid on mobile), contact details fade in and the background transitions into the footer.
+The form must be usable from 80 percent onward and must stay in normal flow after the pin releases; it is never hidden behind scroll. Left column: phone, WhatsApp, email, address, opening hours and the list of service districts from config. Right column: the form.
+Mobile and reduced motion. Static closing image, headline and the form, in that order.
+7. Lead form, WhatsApp and tracking
+One form, three places. The same component powers the drawer, chapter 12 and the /solar-for-* pages. The chapter mini-forms use the same endpoint and fields.
+Steps.
+1.  "What do you need solar for?" Home, Farm or Business, as large radio cards, preselected from the segment store.
+2.  One qualifier by segment, exactly as in chapters 03 to 05.
+3.  Name and mobile (required); pincode or town and preferred call time (optional); the consent line.
+Rules.
+• Required fields: segment, one qualifier, name and mobile. Nothing else.
+• Mobile validation: 10 digits starting with 6 to 9, inputmode="tel", autocomplete="tel-national".
+• A progress label ("Step 2 of 3"), a Back button that keeps data, inline errors linked with aria-describedby, and Enter submits.
+• Consent line: "We use your details only to contact you about solar. Privacy policy." The client should have a legal adviser confirm the wording and the privacy policy page.
+• Thank-you state: "Thanks, [name]. We will call you [response promise from config]." Then three "what happens next" steps and a WhatsApp button prefilled with a reference code.
+• If the API fails, keep the entered data, show Retry plus direct WhatsApp and call buttons, and store the payload locally for a retry.
+Endpoint. POST /api/leads as a Next.js route handler: validate with zod, include a honeypot field, rate-limit per IP and optionally verify Cloudflare Turnstile. Store in the client's database (Supabase or Postgres) and notify sales by email and WhatsApp. Save segment, qualifier values, name, mobile, pincode, source URL, UTM parameters, gclid and fbclid, referrer, calculator payload, language and timestamp. Return a reference code. The server tags each lead hot, warm or standard using thresholds in config.
+WhatsApp. https://wa.me/<number>?text=<encoded message>, where the message carries the segment, the qualifier and the reference code.
+Tracking. Push events to dataLayer for GA4, loading the tag after consent or on idle. Never send names, numbers or other personal data to analytics, and mask form fields in any session-recording tool.
+Event
+Fired when
+cta_click
+Any CTA is clicked (location and label attached)
+segment_select
+A segment chip or card is chosen
+calculator_start, calculator_result
+The calculator is first edited, and when a result shows
+form_start, form_step, form_submit
+The form is first touched, each step is completed, and submit is pressed
+lead_success
+The API confirms the lead (the primary conversion)
+whatsapp_click, call_click
+The visitor taps WhatsApp or Call (secondary conversions)
+chapter_view
+A chapter is more than half in view
+faq_open
+A question is opened
+scroll_depth
+25, 50, 75 and 100 percent
+Persist UTM parameters for 30 days so a returning visitor's enquiry keeps its source.
+8. Technical build, performance, accessibility, SEO and mobile
+Stack and structure. Next.js App Router, TypeScript in strict mode, Tailwind CSS with the design tokens as CSS variables. R3F code is dynamically imported with ssr: false. Components that touch GSAP or Three are client components.
+src/
+  app/          page.tsx, solar-for-homes, solar-for-farms, solar-for-industry, thank-you, api/leads
+  chapters/     Hero, Ecosystem, Farm, Industry, Home, Calculator, Configurations, Journey, Proof, Subsidy, Faq, FinalCta
+  components/   Header, ChapterRail, StickyBar, WhatsAppButton, EnquiryDrawer, LeadForm
+  scene/        SolarCanvas, SolarModel, lighting
+  lib/          motion.ts, scroll.ts, calc.ts, analytics.ts, leads.ts
+  config/       site.ts, schemes.ts, tariff.ts, pricing.ts, installSteps.ts, pumpSizing.ts
+  i18n/         en.json, ta.json
+Build order. Conversion first, cinematic second, so the site works even if the 3D slips.
+1.  Config files, design tokens, layout, header, sticky bar, WhatsApp button.
+2.  Lead form, /api/leads, thank-you state and analytics events.
+3.  All 12 chapters as plain, fully readable sections with no animation.
+4.  Animation layer: Lenis and GSAP, chapter by chapter, in page order.
+5.  The 3D scene, desktop only.
+6.  The three landing pages, SEO, accessibility audit and performance tuning.
+Performance targets. Measure on a mid-range Android over 4G.
+• Core Web Vitals in the good range: LCP at or under 2.5 s, INP at or under 200 ms, CLS at or under 0.1.
+• Lighthouse mobile on /: Performance 85 or higher, Accessibility 95 or higher, SEO 95 or higher.
+• Initial JavaScript of about 200 KB gzipped or less, with GSAP-heavy and 3D code split and loaded after first paint.
+• Hero poster 120 KB or less. 3D models are Draco or meshopt compressed, 1.5 MB or less. Video is muted, playsInline, preload="none", with a poster and 1.5 MB or less.
+• 3D runs only on desktop-class devices: (min-width: 1024px) and (pointer: fine), at least 4 CPU cores and no data-saver mode. Use drei PerformanceMonitor to drop DPR to 1 and stop particles if frame rate falls under 45 fps.
+• Animate only transform, opacity and clip-path. Use will-change only while an animation runs.
+• next/image with AVIF or WebP, explicit dimensions and sizes; lazy-load everything except the hero. At most two preloaded font families. Load third-party scripts after interaction or idle.
+Accessibility (WCAG 2.2 AA).
+• Skip links, visible focus rings, 48 px touch targets, and colour is never the only signal.
+• Pinned chapters keep content in DOM order and never trap focus or block Tab, Page Down or End.
+• Information shown only through animation is also present as text. Images have alt text; form fields have labels and linked error messages.
+• The lang attribute follows the language toggle. Any autoplaying video longer than five seconds has a pause control.
+• Test keyboard-only and with a screen reader (TalkBack, VoiceOver or NVDA).
+SEO and local search.
+• Server-render the text of every chapter. One H1 per page and one descriptive H2 per chapter.
+• Unique title and description per route, an Open Graph image, canonical URLs, sitemap.xml and robots.txt.
+• Organization and LocalBusiness JSON-LD from config, and service-district names in visible text.
+• Landing pages /solar-for-*: H1 matching the search intent, form above the fold, then trust bar, segment calculator, proof, segment subsidy, segment FAQ and the final CTA. Pinned scenes are off by default.
+Responsive tiers.
+Tier
+Rule
+1024 px and wider, fine pointer
+Full cinematic: Lenis, pins, scrubbed timelines, 3D
+768 to 1023 px
+No 3D; pins only in chapters 08 and 12
+Under 768 px
+No pins, no 3D, static renders, natural scroll
+Reduced motion, data-saver or 4 GB memory or less
+Treated as the phone tier on any screen size
+No horizontal scroll at any width. Add bottom padding so the sticky bar never covers a form field. Test on a real mid-range Android phone and a small iPhone.
+Launch checklist
+[ ] Every placeholder in site.ts is replaced with real data and no TODO shows in the production build
+[ ] Phone, WhatsApp and email links are tested on a real phone
+[ ] A test enquiry reaches the database, the sales email and WhatsApp
+[ ] lead_success, whatsapp_click and call_click appear in GA4 DebugView
+[ ] Scheme figures in schemes.ts are re-checked on the official portals and asOf dates updated
+[ ] Tariff slabs are verified against the current state commission order before the calculator shows savings
+[ ] Calculator tests pass for all three segments, including zero units and very high bills
+[ ] All 11 installation steps and their photos are supplied and approved
+[ ] Every proof item has written permission and verified: true
+[ ] Representative images are captioned and images.manifest.json is complete
+[ ] Lighthouse mobile on / meets the targets above
+[ ] LCP, INP and CLS are in the good range on a mid-range Android over 4G
+[ ] Reduced-motion mode shows every chapter fully, without pins
+[ ] A keyboard-only walkthrough works: skip link, header, drawer, form, FAQ and timeline
+[ ] Scrolling back and forth never replays entrances or breaks pin spacing; resize and rotation are tested
+[ ] Consent wording and the privacy policy page are approved
+[ ] Tamil copy is supplied and the toggle tested, if launching bilingual
+Facts to confirm before publishing
+Nine items need confirming. The first six affect what visitors read about money and eligibility.
+Item
+What was found
+Action
+PM Surya Ghar subsidy
+The PIB factsheet lists ₹30,000 to ₹60,000 for 1 to 2 kW, ₹60,000 to ₹78,000 for 2 to 3 kW and ₹78,000 above 3 kW. The per-kW formula in the calculator (₹30,000 per kW for 2 kW, ₹18,000 for the third) matches those endpoints but was not read from an official page
+Re-check on the scheme portal; set verified and asOf in schemes.ts
+Home loan terms
+The same factsheet gives collateral-free loans at around 7 percent interest for systems up to 3 kW
+Confirm current rates with the lending banks
+Tamil Nadu household free units
+Deccan Herald (29 October 2025) reports 100 free units for domestic consumers
+Get the current slab structure from the state tariff order for tariff.ts
+PM-KUSUM solar pumps in Tamil Nadu
+The only split found is in a PIB Chennai release of 17 July 2020: central 30 percent, state 40 percent, farmer 30 percent, 7.5 HP general cap. The MNRE page returned no usable text, so current validity and shares are unconfirmed
+Confirm with TEDA or the Agricultural Engineering Department; keep verified: false until then
+Net metering and open access for industry
+Not verified; state rules have changed more than once
+Do not publish any claim until checked against current state commission orders
+Solar yield per kW per month
+120 units is a placeholder; published sources differ
+GreenXT supplies its own measured yield
+Company facts and proof
+Not in the v1 prompt: phone, WhatsApp, address, project counts, certifications, warranties, prices
+Fill site.ts and pricing.ts with real data
+The 11 installation steps
+Named in v1 but not included
+Paste them into the chapter 08 placeholder
+GSAP SplitText licensing
+Stated from memory that SplitText is free from GSAP 3.13
+Confirm in the GSAP documentation before building
+Sources
+Pages opened for this document:
+• PM Surya Ghar: Muft Bijli Yojana factsheet, Press Information Bureau, August 2024
+• Free, subsidised electricity a barrier to adopting solar power in Tamil Nadu: study, Deccan Herald, 29 October 2025
+• PM Kusum scheme: 70 percent government subsidy offered for installing solar pumps, PIB Chennai, 17 July 2020

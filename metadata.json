@@ -1,0 +1,8 @@
+{
+  "name": "GreenXT Solution",
+  "description": "Solar installations for homes, farms, and industry across Tamil Nadu. Free site assessment, subsidy guidance, and payback estimates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
