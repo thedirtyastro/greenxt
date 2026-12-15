@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { useApp } from '../lib/store';
 
 interface SolarCanvasProps {
+  variant?: 'desktop' | 'inline';
   onReady?: () => void;
 }
 
@@ -57,55 +58,83 @@ function createSolarCellTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
+export const SolarCanvas: React.FC<SolarCanvasProps> = ({ variant = 'desktop', onReady }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const { deviceTier, progressRef, subscribeProgress } = useApp();
   const [contextLost, setContextLost] = useState(false);
-  const [opacity, setOpacity] = useState(0);
+  const [webglUnavailable, setWebglUnavailable] = useState(false);
+  const [opacity, setOpacity] = useState(() => (variant === 'inline' ? 1 : 0));
 
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
 
+  const activeForVariant =
+    variant === 'desktop' ? deviceTier === 'desktop-cinematic' : true;
+
   useEffect(() => {
-    if (deviceTier !== 'desktop-cinematic') return;
+    if (!activeForVariant) return;
     const container = mountRef.current;
     if (!container) return;
 
-    const isSoftwareGl = (() => {
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const probeResult = (() => {
       try {
         const probe = document.createElement('canvas');
-        const gl = probe.getContext('webgl2');
-        if (!gl) return true;
+        const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+        if (!gl) return { supported: false, software: true };
         const ext = gl.getExtension('WEBGL_debug_renderer_info');
         const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
         const gpu = String(gl.getParameter(param));
         gl.getExtension('WEBGL_lose_context')?.loseContext();
-        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        return {
+          supported: true,
+          software: /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu),
+        };
       } catch {
-        return true;
+        return { supported: false, software: true };
       }
     })();
 
-    const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || window.innerHeight;
+    if (!probeResult.supported) {
+      setWebglUnavailable(true);
+      return;
+    }
+
+    const isSoftwareGl = probeResult.software;
+
+    const sizeState = {
+      width: Math.max(container.clientWidth || (variant === 'desktop' ? window.innerWidth : 340), 1),
+      height: Math.max(container.clientHeight || (variant === 'desktop' ? window.innerHeight : 280), 1),
+    };
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x050c08, 0.032);
+    scene.fog = new THREE.FogExp2(0x050c08, 0.03);
 
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(2.5, 2.35, 6.2);
-    camera.lookAt(0.15, 0.05, 0);
+    const camera = new THREE.PerspectiveCamera(40, sizeState.width / sizeState.height, 0.1, 100);
+    camera.position.set(variant === 'inline' ? 2.2 : 2.5, 2.35, variant === 'inline' ? 7.0 : 6.2);
+    camera.lookAt(variant === 'inline' ? 0 : 0.15, 0.05, 0);
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: !isSoftwareGl,
+        alpha: true,
+        powerPreference: variant === 'inline' ? 'default' : 'high-performance',
+      });
+    } catch {
+      setWebglUnavailable(true);
+      return;
+    }
+
+    const maxPixelRatio = variant === 'inline' ? 1.5 : 1.5;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 1.5));
-    renderer.setSize(width, height);
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, maxPixelRatio));
+    renderer.setSize(sizeState.width, sizeState.height);
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -113,6 +142,7 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
     canvasEl.style.width = '100%';
     canvasEl.style.height = '100%';
     canvasEl.style.display = 'block';
+    canvasEl.style.touchAction = variant === 'inline' ? 'pan-y' : 'none';
     container.appendChild(canvasEl);
 
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -123,10 +153,10 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
     const ambientLight = new THREE.AmbientLight(0xd1fae5, 0.35);
     scene.add(ambientLight);
 
-    const hemiLight = new THREE.HemisphereLight(0x5eead4, 0x050c08, 0.8);
+    const hemiLight = new THREE.HemisphereLight(0x5eead4, 0x050c08, 0.85);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffe08a, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xffe08a, 2.25);
     keyLight.position.set(6, 9, 5);
     keyLight.castShadow = !isSoftwareGl;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -139,12 +169,12 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xc3f238, 1.45);
+    const rimLight = new THREE.DirectionalLight(0xc3f238, 1.5);
     rimLight.position.set(-5, 3.5, -4);
     scene.add(rimLight);
 
     const rootGroup = new THREE.Group();
-    rootGroup.position.set(0.35, 0.15, 0);
+    rootGroup.position.set(variant === 'inline' ? 0 : 0.35, 0.12, 0);
     scene.add(rootGroup);
 
     const cellTexture = createSolarCellTexture();
@@ -299,14 +329,23 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
       dcOffset: 0,
       invOffset: 0,
       batOffset: 0,
-      rotY: -0.28,
-      scale: 0.96,
-      posX: 0.35,
-      posY: 0.15,
-      camZ: 6.2,
-      camY: 2.35,
+      rotY: -0.24,
+      scale: variant === 'inline' ? 0.92 : 0.96,
+      posX: variant === 'inline' ? 0 : 0.28,
+      posY: variant === 'inline' ? 0.04 : 0.15,
+      camZ: variant === 'inline' ? 7.0 : 6.2,
+      camY: variant === 'inline' ? 2.45 : 2.35,
     };
 
+    const dragState = {
+      activePointerId: null as number | null,
+      lastX: 0,
+      lastY: 0,
+      yawOffset: 0,
+      pitchOffset: 0,
+    };
+
+    let inlineVisible = true;
     let frameId = 0;
     let renderBusy = false;
     let renderDirty = false;
@@ -314,19 +353,23 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
 
     function afterDraw(cb: () => void) {
       const gl = renderer.getContext() as WebGL2RenderingContext;
-      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-      gl.flush();
-      const poll = () => {
-        if (disposed) return;
-        const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
-        if (status === gl.UNSIGNALED) {
-          frameId = window.setTimeout(poll, 5);
-        } else {
-          if (sync) gl.deleteSync(sync);
-          frameId = window.setTimeout(cb, 80);
-        }
-      };
-      frameId = window.setTimeout(poll, 5);
+      if (gl && typeof gl.fenceSync === 'function') {
+        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        const poll = () => {
+          if (disposed) return;
+          const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+          if (status === gl.UNSIGNALED) {
+            frameId = window.setTimeout(poll, 5);
+          } else {
+            if (sync) gl.deleteSync(sync);
+            frameId = window.setTimeout(cb, 80);
+          }
+        };
+        frameId = window.setTimeout(poll, 5);
+      } else {
+        frameId = window.setTimeout(cb, 80);
+      }
     }
 
     let lastTime = performance.now();
@@ -338,18 +381,30 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
       lastTime = now;
 
       const { heroScrollProgress, ecosystemProgress } = progressRef.current;
+      const aspect = Math.max(0.6, sizeState.width / Math.max(sizeState.height, 1));
+      const narrowFactor = variant === 'inline' ? THREE.MathUtils.clamp((1.55 - aspect) / 0.55, 0, 1) : 0;
 
       let targetPvY = 0;
       let targetMountSpread = 0;
       let targetDcOffset = 0;
       let targetInvOffset = 0;
       let targetBatOffset = 0;
-      let targetRotY = -0.28 + heroScrollProgress * 0.42;
-      let targetScale = 0.96;
-      let targetPosX = 0.28;
-      let targetPosY = 0.15 - ecosystemProgress * 0.12;
-      let targetCamZ = 6.2 - Math.sin(ecosystemProgress * Math.PI) * 0.85;
-      let targetCamY = 2.35 - ecosystemProgress * 0.35;
+      let targetRotY =
+        (variant === 'inline' ? -0.2 : -0.28 + heroScrollProgress * 0.42) + dragState.yawOffset;
+      let targetScale = variant === 'inline' ? 0.94 - narrowFactor * 0.05 : 0.96;
+      const targetPosX = variant === 'inline' ? 0 : 0.28;
+      const targetPosY =
+        variant === 'inline'
+          ? 0.06 - ecosystemProgress * 0.08
+          : 0.15 - ecosystemProgress * 0.12;
+      const targetCamZ =
+        variant === 'inline'
+          ? 6.15 + narrowFactor * 1.45 - Math.sin(ecosystemProgress * Math.PI) * 0.35
+          : 6.2 - Math.sin(ecosystemProgress * Math.PI) * 0.85;
+      const targetCamY =
+        variant === 'inline'
+          ? 2.4 + narrowFactor * 0.35 - ecosystemProgress * 0.2 + dragState.pitchOffset
+          : 2.35 - ecosystemProgress * 0.35;
 
       if (ecosystemProgress > 0.02) {
         const pvRise = THREE.MathUtils.clamp((ecosystemProgress - 0.12) / 0.18, 0, 1);
@@ -361,11 +416,13 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
         targetDcOffset = THREE.MathUtils.clamp((ecosystemProgress - 0.44) / 0.16, 0, 1) * 0.55 * activeFactor;
         targetInvOffset = THREE.MathUtils.clamp((ecosystemProgress - 0.58) / 0.16, 0, 1) * 0.65 * activeFactor;
         targetBatOffset = THREE.MathUtils.clamp((ecosystemProgress - 0.72) / 0.16, 0, 1) * 0.6 * activeFactor;
-        targetRotY = -0.18 + ecosystemProgress * 0.75;
-        targetScale = 1.02 - reassemble * 0.06;
+        targetRotY = -0.18 + ecosystemProgress * 0.75 + dragState.yawOffset;
+        if (variant === 'desktop') {
+          targetScale = 1.02 - reassemble * 0.06;
+        }
       }
 
-      const lambda = isSoftwareGl ? 18 : 7.5;
+      const lambda = reducedMotion ? 40 : isSoftwareGl ? 18 : 8.5;
       animState.pvY = THREE.MathUtils.damp(animState.pvY, targetPvY, lambda, dt);
       animState.mountSpread = THREE.MathUtils.damp(animState.mountSpread, targetMountSpread, lambda, dt);
       animState.dcOffset = THREE.MathUtils.damp(animState.dcOffset, targetDcOffset, lambda, dt);
@@ -392,7 +449,7 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
 
       camera.position.z = animState.camZ;
       camera.position.y = animState.camY;
-      camera.lookAt(rootGroup.position.x * 0.2, 0.05, 0);
+      camera.lookAt(variant === 'inline' ? 0 : rootGroup.position.x * 0.2, variant === 'inline' ? -0.04 : 0.05, 0);
 
       renderer.render(scene, camera);
 
@@ -401,11 +458,13 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
         Math.abs(animState.rotY - targetRotY) < 0.004 &&
         Math.abs(animState.posX - targetPosX) < 0.004 &&
         Math.abs(animState.posY - targetPosY) < 0.004 &&
+        Math.abs(animState.camZ - targetCamZ) < 0.004 &&
+        Math.abs(animState.camY - targetCamY) < 0.004 &&
         Math.abs(animState.invOffset - targetInvOffset) < 0.004;
 
       const done = () => {
         renderBusy = false;
-        if (renderDirty || !settled) {
+        if ((renderDirty || !settled) && (variant === 'desktop' || inlineVisible)) {
           requestRender();
         }
       };
@@ -431,21 +490,78 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
     }
 
     const unsubscribe = subscribeProgress((st) => {
-      setOpacity(st.canvasVisible ? 1 : 0);
-      if (st.canvasVisible) {
+      if (variant === 'desktop') {
+        setOpacity(st.canvasVisible ? 1 : 0);
+        if (st.canvasVisible) {
+          requestRender();
+        }
+      } else if (inlineVisible) {
         requestRender();
       }
     });
 
-    const onResize = () => {
+    const syncContainerSize = () => {
       if (disposed || !container) return;
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || window.innerHeight;
+      const fallbackW = variant === 'desktop' ? window.innerWidth : 340;
+      const fallbackH = variant === 'desktop' ? window.innerHeight : 280;
+      const w = Math.max(container.clientWidth || fallbackW, 1);
+      const h = Math.max(container.clientHeight || fallbackH, 1);
+      if (w === sizeState.width && h === sizeState.height) return;
+      sizeState.width = w;
+      sizeState.height = h;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       requestRender();
     };
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncContainerSize) : null;
+    resizeObserver?.observe(container);
+
+    const intersectionObserver =
+      variant === 'inline' && typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = entries.some((entry) => entry.isIntersecting);
+              inlineVisible = visible;
+              if (visible) requestRender();
+            },
+            { threshold: 0.05 }
+          )
+        : null;
+    intersectionObserver?.observe(container);
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (variant !== 'inline') return;
+      dragState.activePointerId = e.pointerId;
+      dragState.lastX = e.clientX;
+      dragState.lastY = e.clientY;
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (variant !== 'inline' || dragState.activePointerId !== e.pointerId) return;
+      const dx = e.clientX - dragState.lastX;
+      const dy = e.clientY - dragState.lastY;
+      dragState.lastX = e.clientX;
+      dragState.lastY = e.clientY;
+      dragState.yawOffset = THREE.MathUtils.clamp(dragState.yawOffset + dx * 0.0085, -1.65, 1.65);
+      dragState.pitchOffset = THREE.MathUtils.clamp(dragState.pitchOffset - dy * 0.0035, -0.5, 0.65);
+      requestRender();
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (dragState.activePointerId === e.pointerId) {
+        dragState.activePointerId = null;
+      }
+    };
+
+    if (variant === 'inline') {
+      canvasEl.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+    }
 
     const onContextLost = (e: Event) => {
       e.preventDefault();
@@ -458,7 +574,7 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
 
     canvasEl.addEventListener('webglcontextlost', onContextLost);
     canvasEl.addEventListener('webglcontextrestored', onContextRestored);
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', syncContainerSize);
 
     requestRender();
     onReadyRef.current?.();
@@ -468,7 +584,15 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
       unsubscribe();
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
-      window.removeEventListener('resize', onResize);
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
+      window.removeEventListener('resize', syncContainerSize);
+      if (variant === 'inline') {
+        canvasEl.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
+      }
       canvasEl.removeEventListener('webglcontextlost', onContextLost);
       canvasEl.removeEventListener('webglcontextrestored', onContextRestored);
 
@@ -488,10 +612,21 @@ export const SolarCanvas: React.FC<SolarCanvasProps> = ({ onReady }) => {
         container.removeChild(canvasEl);
       }
     };
-  }, [deviceTier, progressRef, subscribeProgress]);
+  }, [activeForVariant, variant, progressRef, subscribeProgress]);
 
-  if (deviceTier !== 'desktop-cinematic' || contextLost) {
+  if (!activeForVariant || contextLost || webglUnavailable) {
     return null;
+  }
+
+  if (variant === 'inline') {
+    return (
+      <div
+        ref={mountRef}
+        data-testid="solar-3d-canvas"
+        aria-label="Interactive 3D solar system model"
+        className="h-full w-full cursor-grab active:cursor-grabbing"
+      />
+    );
   }
 
   return (

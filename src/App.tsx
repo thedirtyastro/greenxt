@@ -105,7 +105,7 @@ const AppShell: React.FC = () => {
       <ChapterRail />
 
       {route === '/' && canvasMounted && (
-        <SolarCanvas onReady={() => ScrollTrigger.refresh()} />
+        <SolarCanvas variant="desktop" onReady={() => ScrollTrigger.refresh()} />
       )}
 
       <main id="main-content" className="relative">

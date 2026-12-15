@@ -2,11 +2,12 @@ import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, RotateCw } from 'lucide-react';
 import { schemesConfig } from '../config/schemes';
 import { motionTokens } from '../lib/motion';
 import { useApp, useLanguage, useSegment } from '../lib/store';
 import { MediaFrame } from '../components/MediaFrame';
+import { SolarCanvas } from '../scene/SolarCanvas';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -62,6 +63,8 @@ const STAGES: EcosystemStage[] = [
   },
 ];
 
+const STAGE_PROGRESS = [0.0, 0.26, 0.42, 0.56, 0.70, 0.84, 0.99] as const;
+
 export const EcosystemChapter: React.FC = () => {
   const stageSectionRef = useRef<HTMLDivElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
@@ -71,6 +74,8 @@ export const EcosystemChapter: React.FC = () => {
   const { t } = useLanguage();
   const [activeStage, setActiveStage] = useState(0);
   const [bentoTab, setBentoTab] = useState<'overview' | 'home' | 'farm' | 'industry'>('overview');
+
+  const isDesktopPin = deviceTier === 'desktop-cinematic';
 
   useGSAP(
     () => {
@@ -114,13 +119,17 @@ export const EcosystemChapter: React.FC = () => {
 
   const jumpToStage = (idx: number) => {
     setActiveStage(idx);
-    if (deviceTier === 'desktop-cinematic' && stageSectionRef.current) {
+    if (isDesktopPin && stageSectionRef.current) {
       const st = ScrollTrigger.getAll().find((tr) => tr.trigger === stageSectionRef.current);
       if (st) {
         const targetScroll = st.start + ((idx + 0.3) / STAGES.length) * (st.end - st.start);
         window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+        return;
       }
     }
+    updateProgress({
+      ecosystemProgress: STAGE_PROGRESS[idx] ?? 0,
+    });
   };
 
   const current = STAGES[activeStage];
@@ -268,7 +277,9 @@ export const EcosystemChapter: React.FC = () => {
       >
         <div
           ref={pinRef}
-          className="relative z-20 mx-auto flex lg:min-h-screen max-w-[1220px] flex-col justify-between px-4 py-16 sm:py-20 lg:py-24 sm:px-6 lg:px-8"
+          className={`relative z-20 mx-auto flex max-w-[1220px] flex-col justify-between px-4 pt-24 pb-14 sm:px-6 sm:pt-24 sm:pb-16 lg:px-8 lg:py-24 ${
+            isDesktopPin ? 'lg:min-h-screen' : ''
+          }`}
         >
           <div className="max-w-xl space-y-2">
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#C3F238]">
@@ -279,107 +290,131 @@ export const EcosystemChapter: React.FC = () => {
             </h3>
           </div>
 
-          {/* Desktop Stage Card + Frosted Glass Tab Container */}
-          <div className="my-auto hidden lg:grid lg:grid-cols-12 items-center gap-6 py-6">
-            <div className="lg:col-span-4 liquid-glass rounded-[24px] p-6 space-y-4">
-              <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#C3F238]">
-                0{current.step} · {current.label}
-              </p>
-              <h4 className="font-display text-2xl font-bold leading-snug text-white">
-                {current.title}
-              </h4>
-              <p className="text-sm leading-relaxed text-[#D2E2D9]">{current.benefit}</p>
+          {isDesktopPin ? (
+            /* Desktop Pinned Stage Card + Frosted Glass Tab Container */
+            <div className="my-auto grid grid-cols-12 items-center gap-6 py-6">
+              <div className="col-span-4 liquid-glass rounded-[24px] p-6 space-y-4">
+                <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#C3F238]">
+                  0{current.step} · {current.label}
+                </p>
+                <h4 className="font-display text-2xl font-bold leading-snug text-white">
+                  {current.title}
+                </h4>
+                <p className="text-sm leading-relaxed text-[#D2E2D9]">{current.benefit}</p>
 
-              <button
-                type="button"
-                onClick={() => openDrawer({ source: 'ecosystem_chapter' })}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#C3F238] hover:bg-[#B3E524] pl-5 pr-2 py-1 text-xs font-bold text-[#0B1912] transition-all cursor-pointer"
+                <button
+                  type="button"
+                  onClick={() => openDrawer({ source: 'ecosystem_chapter' })}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#C3F238] hover:bg-[#B3E524] pl-5 pr-2 py-1 text-xs font-bold text-[#0B1912] transition-all cursor-pointer"
+                >
+                  <span>Design my system</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B1912] text-white">
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </button>
+              </div>
+
+              <div className="col-span-5" aria-hidden="true" />
+
+              <div
+                className="col-span-3 liquid-glass rounded-[22px] p-2.5 flex flex-col gap-1"
+                role="tablist"
+                aria-label="Solar system components"
               >
-                <span>Design my system</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B1912] text-white">
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </button>
+                {STAGES.map((st, idx) => {
+                  const active = idx === activeStage;
+                  return (
+                    <button
+                      key={st.step}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => jumpToStage(idx)}
+                      className={`min-h-[40px] rounded-full px-3.5 py-1.5 text-left text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
+                        active
+                          ? 'bg-[#C3F238] text-[#0B1912] font-bold shadow-sm'
+                          : 'text-[#E3EFE8] hover:bg-white/10'
+                      }`}
+                    >
+                      <span className={`font-mono-tech mr-2 ${active ? 'text-[#0B1912]' : 'text-[#C3F238]'}`}>
+                        0{st.step}
+                      </span>
+                      <span>{st.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
+          ) : (
+            /* Mobile & Tablet Inline Interactive 3D Viewport + Stage Selector */
+            <div className="mt-6 space-y-5">
+              <div className="relative h-[270px] sm:h-[340px] md:h-[400px] w-full overflow-hidden rounded-[22px] border border-white/12 bg-[#050C08]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(65% 65% at 50% 42%, rgba(94, 234, 212, 0.12) 0%, rgba(195, 242, 56, 0.05) 45%, rgba(5, 12, 8, 0) 78%)',
+                  }}
+                />
+                <SolarCanvas variant="inline" />
 
-            <div className="lg:col-span-5" aria-hidden="true" />
+                {/* Corner status & drag cues (solid dark pill, no backdrop-blur over WebGL) */}
+                <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center rounded-full border border-white/12 bg-[#0B1912]/90 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-wider text-[#C3F238]">
+                    0{current.step} · {current.label}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0B1912]/90 px-3 py-1 text-[11px] font-medium text-[#D2E2D9]">
+                    <RotateCw className="h-3 w-3 text-[#C3F238]" aria-hidden="true" />
+                    <span>Drag to rotate</span>
+                  </span>
+                </div>
+              </div>
 
-            {/* Frosted High-Contrast Stage Tabs so 3D geometry never bleeds behind text */}
-            <div
-              className="lg:col-span-3 liquid-glass rounded-[22px] p-2.5 flex flex-col gap-1"
-              role="tablist"
-              aria-label="Solar system components"
-            >
-              {STAGES.map((st, idx) => {
-                const active = idx === activeStage;
-                return (
-                  <button
-                    key={st.step}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => jumpToStage(idx)}
-                    className={`min-h-[40px] rounded-full px-3.5 py-1.5 text-left text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
-                      active
-                        ? 'bg-[#C3F238] text-[#0B1912] font-bold shadow-sm'
-                        : 'text-[#E3EFE8] hover:bg-white/10'
-                    }`}
-                  >
-                    <span className={`font-mono-tech mr-2 ${active ? 'text-[#0B1912]' : 'text-[#C3F238]'}`}>
-                      0{st.step}
-                    </span>
-                    <span>{st.label}</span>
-                  </button>
-                );
-              })}
+              <div className="flex flex-wrap gap-2" role="tablist" aria-label="System stages">
+                {STAGES.map((st, idx) => {
+                  const active = idx === activeStage;
+                  return (
+                    <button
+                      key={st.step}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => jumpToStage(idx)}
+                      className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                        active
+                          ? 'bg-[#C3F238] text-[#0B1912]'
+                          : 'border border-white/15 bg-white/5 text-[#E3EFE8] hover:bg-white/10'
+                      }`}
+                    >
+                      <span className="font-mono-tech mr-1.5">0{st.step}</span>
+                      <span>{st.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <article className="liquid-glass rounded-[22px] p-5 sm:p-6 space-y-4">
+                <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#C3F238]">
+                  0{current.step} · {current.label}
+                </p>
+                <h4 className="font-display text-xl sm:text-2xl font-bold text-white">
+                  {current.title}
+                </h4>
+                <p className="text-sm leading-relaxed text-[#D2E2D9]">{current.benefit}</p>
+                <button
+                  type="button"
+                  onClick={() => openDrawer({ source: 'ecosystem_chapter_mobile' })}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#C3F238] hover:bg-[#B3E524] pl-5 pr-2 py-1 text-xs font-bold text-[#0B1912] transition-all cursor-pointer"
+                >
+                  <span>Design my system</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B1912] text-white">
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </button>
+              </article>
             </div>
-          </div>
-
-          {/* Mobile & Tablet interactive component stages */}
-          <div className="lg:hidden mt-8 space-y-5">
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="System stages">
-              {STAGES.map((st, idx) => {
-                const active = idx === activeStage;
-                return (
-                  <button
-                    key={st.step}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveStage(idx)}
-                    className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#C3F238] text-[#0B1912]'
-                        : 'border border-white/15 bg-white/5 text-[#E3EFE8] hover:bg-white/10'
-                    }`}
-                  >
-                    <span className="font-mono-tech mr-1.5">0{st.step}</span>
-                    <span>{st.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <article className="liquid-glass rounded-[22px] p-5 sm:p-6 space-y-4">
-              <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#C3F238]">
-                0{current.step} · {current.label}
-              </p>
-              <h4 className="font-display text-xl sm:text-2xl font-bold text-white">
-                {current.title}
-              </h4>
-              <p className="text-sm leading-relaxed text-[#D2E2D9]">{current.benefit}</p>
-              <button
-                type="button"
-                onClick={() => openDrawer({ source: 'ecosystem_chapter_mobile' })}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#C3F238] hover:bg-[#B3E524] pl-5 pr-2 py-1 text-xs font-bold text-[#0B1912] transition-all cursor-pointer"
-              >
-                <span>Design my system</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B1912] text-white">
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </button>
-            </article>
-          </div>
+          )}
         </div>
       </div>
     </section>
